@@ -1,7 +1,6 @@
-## Single page creation
 Création d'une page unique, avec son propre template et ses propres champs. Par exemple, une page about :
-### Wordpress
-**1. Créer le template pour le BO**
+## Wordpress
+### 1. Créer le template pour le BO
 
 Dans le dossier thème, créer un fichier `about.php` et y écrire la ligne suivante : 
 
@@ -9,17 +8,17 @@ Dans le dossier thème, créer un fichier `about.php` et y écrire la ligne suiv
 <?php /* Template Name: About */ ?> 
 ```
 
-**2. Créer les champs custom**
+### 2. Créer les champs custom
 
 Via ACF, créer une groupe de champs à intégrer aux page remplissant la condition modèle = About
 
-**3. Créer la page en BO**
+### 3. Créer la page en BO
 
 Dans le BO, créer une page, lui attribuer le modèle About et remplir quelques champs
 
-### Gridsome
+## Gridsome
 
-1. Créer la route
+### 1. Créer la route
 Dans /server/pages.js, créer une condition dans la boucle de création de pages. On récupère le slug de WP pour créer la route.
 ```js
 allWordPressPage.edges.forEach(function({ node }) {
@@ -34,7 +33,7 @@ allWordPressPage.edges.forEach(function({ node }) {
       });
     }
 ```
-2. Récupérer les données (exemple)
+### 2. Récupérer les données (exemple)
 **Prérequis:** ACF to REST API, Yoast to REST API pour avoir tous les champs needed
 
 Dans le fichier About.vue, créer une <page-query></page-query> , grâce à l'ID passé en context dans le point précédent, on peut query une single page :

@@ -24,9 +24,10 @@ Dans le BO, créer une page, lui attribuer le modèle About et remplir quelques 
 2. Récupérer les données (exemple)
 **Prérequis:** ACF to REST API, Yoast to REST API pour avoir tous les champs needed
 
+Dans le fichier About.vue, créer une <page-query></page-query>
 ```graphql
 {
-  allWordPressPage(filter: {template: {eq: "about.php"}}) {
+  about: allWordPressPage(filter: {template: {eq: "about.php"}}) {
     edges {
       node {
         slug
@@ -38,4 +39,13 @@ Dans le BO, créer une page, lui attribuer le modèle About et remplir quelques 
     }
   }
 }
+```
+
+Puis dans computed :
+```js
+  computed: {
+    home(){
+      return this.$page.about.edges.node;
+    }
+  },
 ```

@@ -1,4 +1,3 @@
-# Wordpress headless as source
 ## Single page creation
 Création d'une page unique, avec son propre template et ses propres champs. Par exemple, une page about :
 ### Wordpress

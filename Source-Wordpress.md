@@ -20,22 +20,34 @@ Dans le BO, créer une page, lui attribuer le modèle About et remplir quelques 
 
 ### Gridsome
 
-1. Créer un fichier src/pages/About.vue 
+1. Créer la route
+Dans /server/pages.js, créer une condition dans la boucle de création de pages. On récupère le slug de WP pour créer la route.
+```js
+allWordPressPage.edges.forEach(function({ node }) {
+    if (node.template == "about.php") {
+      createPage({
+        path: `/${node.slug}`,
+        component: `./src/templates/About.vue`,
+        context: {
+          template: "about",
+          id: node.id
+        }
+      });
+    }
+```
 2. Récupérer les données (exemple)
 **Prérequis:** ACF to REST API, Yoast to REST API pour avoir tous les champs needed
 
-Dans le fichier About.vue, créer une <page-query></page-query>
+Dans le fichier About.vue, créer une <page-query></page-query> , grâce à l'ID passé en context dans le point précédent, on peut query une single page :
 ```graphql
-{
-  about: allWordPressPage(filter: {template: {eq: "about.php"}}) {
-    edges {
-      node {
-        slug
-        acf{titre}
-        yoastMeta{
-          yoastWpseoTitle
-        }
-      }
+query($id: ID){
+  about: wordPressPage(id: $id){
+    title
+    content
+    acf{}
+    yoastMeta{
+      yoastWpseoTitle
+      yoastWpseoMetadesc
     }
   }
 }
@@ -44,7 +56,7 @@ Dans le fichier About.vue, créer une <page-query></page-query>
 Puis dans computed :
 ```js
   computed: {
-    home(){
+    about(){
       return this.$page.about.edges[0].node;
     }
   },

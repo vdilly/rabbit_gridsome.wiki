@@ -45,7 +45,7 @@ Puis dans computed :
 ```js
   computed: {
     home(){
-      return this.$page.about.edges.node;
+      return this.$page.about.edges[0].node;
     }
   },
 ```

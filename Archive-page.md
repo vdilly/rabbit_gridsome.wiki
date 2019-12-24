@@ -114,4 +114,8 @@ Dans nos computed, on va filtrer la liste des articles en fonction de la présen
   },
 ```
 
-## [Pagination] (https://gridsome.org/docs/pagination/#pager-component)
+## Pagination
+On utilise un [composant buildt in gridsome](https://gridsome.org/docs/pagination/#pager-component)
+```js
+<Pager :info="$page.articles.pageInfo" />
+```

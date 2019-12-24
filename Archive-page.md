@@ -129,24 +129,23 @@ Dans nos computed, on a besoin d'une liste d'article qui va dépendre de la pré
     blog() {
       return this.$page.blog;
     },
-    tags() {
+    tagList() {
       return this.$page.tags.edges;
     },
-    tag() {
-      return this.$context.tag
-        ? this.tags.find(el => el.node.slug == this.$context.tag.slug).node
+    urlTag() {
+      const urlTag = this.$context.tag;
+      return urlTag
+        ? this.tagList.find(el => el.node.slug == urlTag.slug).node
         : null;
     },
     articleList() {
-      const _this = this,
-        articleList = this.$page.articles.edges;
-
-      if (!this.tag) return articleList;
-      return this.tag.belongsTo.edges;
+      const articleList = this.$page.articles.edges;
+      if (!this.urlTag) return articleList;
+      return this.urlTag.belongsTo.edges;
     },
     pageInfo() {
-      if (!this.tag) return this.$page.articles.pageInfo;
-      return this.tag.belongsTo.pageInfo;
+      if (!this.urlTag) return this.$page.articles.pageInfo;
+      return this.urlTag.belongsTo.pageInfo;
     }
   },
 ```

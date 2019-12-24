@@ -56,7 +56,10 @@ Pour chaque tag, on crée la route avec le format d'url que l'on veut, on rediri
     }
 ```
 ## Récupérer les données
-On a besoin ici des données de notre page blog, et de la liste des articles avec les métas permettant de paginer (buildt in graphql)
+On a besoin ici des données de notre page blog, et de la liste des articles avec les métas permettant de paginer (buildt in graphql).
+On a aussi besoin de la liste de tags, avec pour chaque tag, la liste des posts qui lui est associé (liste qui doit aussi être paginée).
+Les taxonomies ont une propriété "belongsTo" qui rempli ce rôle et qu'on peut paginer.
+On va utiliser un fragment pour éviter de répéter notre query sur WordpressPost :
 
 ```graphql
 query($page: Int, $id: ID) {
@@ -78,38 +81,72 @@ query($page: Int, $id: ID) {
     }
     edges {
       node {
+        ...Teaser
+      }
+    }
+  }
+  tags: allWordPressPostTag {
+    edges {
+      node {
         slug
-        sticky
-        title
-        date
-        tags{
-          slug
-          title
+        belongsTo(perPage: 12, page: $page) @paginate {
+          pageInfo {
+            totalPages
+            currentPage
+          }
+          edges {
+            node {
+              ...on WordPressPost{
+                ...Teaser
+              }
+            }
+          }
         }
-        excerpt
-        content
       }
     }
   }
 }
+fragment Teaser on WordPressPost{
+  slug
+  sticky
+  title
+  date
+  tags{
+    slug
+    title
+  }
+  excerpt
+  content
+}
 ```
 
-Dans nos computed, on va filtrer la liste des articles en fonction de la présence ou non d'un tag dans le context (provenant de gridsome.server). Si un tag est présent, on filtre l'array en retournant que les objets qui comportent le slug du tag dans leur liste de tag.
+Dans nos computed, on a besoin d'une liste d'article qui va dépendre de la présence d'un tag dans notre $context, mais aussi d'un pageInfo (pour la pagination) qui dépendra de ce tag.
+* Si pas de tag => on retourne la liste de tous les posts et le pageInfo de allWordpressPost
+* Si un tag => on retourne la liste des "belongsTo" de ce tag et le pageInfo de ce tag précis
 
 ```js
   computed: {
-    articleList() {
-      const _this = this,
-        articleList = this.$page.articles.edges,
-        tag = this.$context.tag;
-
-      if (!tag) return articleList;
-      return articleList.filter(function({ node: { tags } }) {
-        return tags.find(el => el.slug == tag.slug) ? true : false;
-      });
-    },
     blog() {
       return this.$page.blog;
+    },
+    tags() {
+      return this.$page.tags.edges;
+    },
+    tag() {
+      return this.$context.tag
+        ? this.tags.find(el => el.node.slug == this.$context.tag.slug).node
+        : null;
+    },
+    articleList() {
+      const _this = this,
+        articleList = this.$page.articles.edges;
+
+      if (!this.tag) return articleList;
+      return this.tag.belongsTo.edges;
+    },
+    pageInfo() {
+      if (!this.tag) return this.$page.articles.pageInfo;
+      return this.tag.belongsTo.pageInfo;
     }
   },
 ```

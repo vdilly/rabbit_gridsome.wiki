@@ -58,7 +58,7 @@ Pour chaque tag, on crée la route avec le format d'url que l'on veut, on rediri
 ## Récupérer les données
 On a besoin ici des données de notre page blog, et de la liste des articles avec les métas permettant de paginer (buildt in graphql).
 On a aussi besoin de la liste de tags, avec pour chaque tag, la liste des posts qui lui est associé (liste qui doit aussi être paginée).
-Les taxonomies ont une propriété "belongsTo" qui rempli ce rôle et qu'on peut paginer.
+Les taxonomies ont une propriété "belongsTo" qui rempli ce rôle et qu'on peut paginer. [Plus d'infos](https://gridsome.org/docs/pagination/#paginated-taxonomy-pages).
 On va utiliser un fragment pour éviter de répéter notre query sur WordpressPost :
 
 ```graphql
@@ -154,5 +154,5 @@ Dans nos computed, on a besoin d'une liste d'article qui va dépendre de la pré
 ## Pagination
 On utilise un [composant buildt in gridsome](https://gridsome.org/docs/pagination/#pager-component)
 ```html
-<Pager :info="$page.articles.pageInfo" />
+<Pager :info="pageInfo" />
 ```

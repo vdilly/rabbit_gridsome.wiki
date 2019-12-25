@@ -72,6 +72,6 @@ module.exports = {
 ```
 
 # Sitemap
-
+[Voir plugin ici](https://gridsome.org/plugins/@gridsome/plugin-sitemap)
 
 # Favicon

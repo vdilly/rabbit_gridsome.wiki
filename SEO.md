@@ -18,7 +18,7 @@ Plugins requis :
 Dans page.js, une méthode seoBuilder permet de construire les méta données à part des données de YOAST. Elle comprend également 2 arguments, le titre du post et son content qui constituent des fallback au cas où rien n'est renseigné dans Yoast.
 
 # Query
-
+à faire sur chaque page
 ```graphql
 blog: wordPressPage(id: $id){
     title

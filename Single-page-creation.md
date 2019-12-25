@@ -59,3 +59,13 @@ Puis dans computed :
     }
   },
 ```
+
+## Elements communs
+
+### Mixins page
+Voir doc Mixin page
+```js
+import pageMixin from "~/js/mixins/page";
+export default {
+  mixins: [pageMixin],
+```

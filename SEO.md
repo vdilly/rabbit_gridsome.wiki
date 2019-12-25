@@ -1,8 +1,18 @@
+On se concentre sur l'essentiel :
+* Titre (+RS)
+* Description (+RS)
+* Canonical
+* Robots (en dur, à voir pour surcharger...)
+* type de card des RS
+* Image pour chaque RS
+
 # Wordpress
 Plugins requis :
 * ACF Content Analysis for Yoast SEO
 * Yoast SEO
 * Yoast to REST API 1.4.2 (impossible de le retrouver, je l'ai en local)
+
+**Requis: ** Renseigner l'image par défaut des RS dans les réglages généraux de Yoast
 
 # Mixin partagé
 Dans page.js, une méthode seoBuilder permet de construire les méta données à part des données de YOAST. Elle comprend également 2 arguments, le titre du post et son content qui constituent des fallback au cas où rien n'est renseigné dans Yoast.
@@ -34,6 +44,7 @@ blog: wordPressPage(id: $id){
 
 Dans computed :
 ```js
+  computed: {
     seo() {
       return this.seoBuilder(this.$page.blog.yoastMeta, this.title, "");
     }

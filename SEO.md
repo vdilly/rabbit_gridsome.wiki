@@ -1,3 +1,4 @@
+# Meta tags
 On se concentre sur l'essentiel :
 * Titre (+RS)
 * Description (+RS)
@@ -5,8 +6,7 @@ On se concentre sur l'essentiel :
 * Robots (en dur, à voir pour surcharger...)
 * type de card des RS
 * Image pour chaque RS
-
-# Wordpress
+## Wordpress
 Plugins requis :
 * ACF Content Analysis for Yoast SEO
 * Yoast SEO
@@ -14,10 +14,10 @@ Plugins requis :
 
 **Requis: ** Renseigner l'image par défaut des RS dans les réglages généraux de Yoast
 
-# Mixin partagé
+## Mixin partagé
 Dans page.js, une méthode seoBuilder permet de construire les méta données à part des données de YOAST. Elle comprend également 2 arguments, le titre du post et son content qui constituent des fallback au cas où rien n'est renseigné dans Yoast.
 
-# Query
+## Query
 à faire sur chaque page
 ```graphql
 blog: wordPressPage(id: $id){
@@ -61,3 +61,17 @@ metaInfo() {
     };
   }
 ```
+
+## Gridsome config
+Editer le title template dans la config pour retirer le siteName qui se prepend en double :
+```js
+
+module.exports = {
+  siteName: "Rabbit",
+  titleTemplate: "%s",
+```
+
+# Sitemap
+
+
+# Favicon

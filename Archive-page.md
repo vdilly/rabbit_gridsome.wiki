@@ -4,7 +4,8 @@ Il nous faut :
 * Gérer le cas des différentes taxonomies
 
 # Wordpress
-On ne va pas utiliser les archives buildt-in de Wordpress, ça n'apporte aucun avantage. On va [créer une single-page spécifique](https://github.com/vdilly/rabbit_gridsome/wiki/Single-page-creation)
+On ne va pas utiliser les archives buildt-in de Wordpress, ça n'apporte aucun avantage. On va [créer une single-page spécifique](https://github.com/vdilly/rabbit_gridsome/wiki/Single-page-creation).
+On lui crée un champ ACF si beosin, pour par exemple créer un champ de thumbnail par défaut.
 
 # Gridsome
 ## [Créer la route](https://github.com/vdilly/rabbit_gridsome/wiki/Single-page-creation#cr%C3%A9er-la-route)

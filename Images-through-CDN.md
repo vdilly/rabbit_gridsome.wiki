@@ -1,8 +1,5 @@
 # Desactiver le comportement de WP
-## Retirer toutes les sizes d'images
-Dans réglages/médias, passer toutes les values à 0
-
-![](https://1.bp.blogspot.com/-4nlQdxQCTqU/XJ24ZzKh6bI/AAAAAAAAPm0/HGr3ZDswXuwaGu7evvkIDdF3fkpvcdxJQCLcBGAs/s0-e365/media-settings.png)
+## Retirer toutes les sizes d'images hors RTE
 
 dans functions.php :
 ```php

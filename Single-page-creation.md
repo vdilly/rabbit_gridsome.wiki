@@ -28,6 +28,16 @@ allWordPressPage.edges.forEach(function({ node }) {
         component: `./src/templates/About.vue`,
         context: {
           template: "about",
+        ariane: [
+          {
+            label: "Blog",
+            link: "/blog"
+          },
+          {
+            label: node.title,
+            link: `/blog/${node.slug}`
+          }
+        ],
           id: node.id
         }
       });

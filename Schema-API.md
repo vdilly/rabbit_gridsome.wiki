@@ -1,0 +1,82 @@
+# Champs pouvant être nuls
+Par exemple sur des champs de formulaire, on prévoit des champs requis. Mais si aucun champ n'est requis sur tout le site, la propriété "requis" n'est pas connue par Graphql. Il faut donc donner un soin particulier à la création des types.
+
+Exemple :
+Dans cette requête, acf.fields.requis n'existe pas est créé une erreur. Mais en stipulant précisément nos schémas, on arrive à un form.fields.requis qui lui a conscience que "requis" peut être null.
+```graphql
+    form {
+      formTitle
+      fields{
+        requis
+      }
+    }
+    acf {
+      fields {
+        requis
+      }
+    }
+```
+
+On va simplement créer nos différents Type, et expliciter les variables qu'il contient.
+On devra aussi créer un résolver pour notre nouvelle propriété "form" sur le type WordpressPage. Le résolver est simple: on lui passe l'objet ACF de WordpressPage (Form héritera automatiquement des propriétés qu'il a en commun avec ACF).
+```js
+actions.addSchemaTypes(`
+      type WordPressPage implements Node @infer{
+        form: Form
+      }
+      type Form {
+        ...
+        fields: [FormFields]
+      }
+      type FormFields {
+        ...
+        requis: Boolean
+      }
+   ...
+`)
+
+```
+# Exemple de resolver custom nested
+```js
+actions.addSchemaTypes(`
+      type WordPressPage implements Node @infer{
+        form: Form
+      }
+      type Form {
+        ...
+        fields: [FormFields]
+      }
+      type FormFields {
+        ...
+        requis: Boolean
+      }
+   ...
+`)
+
+actions.addSchemaResolvers({
+      WordPressPage: {
+        async form(obj) {
+          return obj.acf;
+        }
+      },
+      Form: {
+        async fields(acf) {
+          return acf.fields;
+        }
+      },
+      FormFields: {
+        async requis(field) {
+          return field.requis ? field.requis : null;
+        }
+      }
+...
+})
+```
+Un résolver a comme premier argument le résultat du résolver de son parent. Ce qui veut dire qu'on a une hyérarchie qui se crée facilement :
+
+* Page a un type Form, je le résoud en lui passant le champ acf complet
+* Form hérite de toutes les variables d'acf qui matchent ses propriétés. Si on a donné les mêmes noms que les champs acf, il héritera de toutes les propriétés présentes dans ACF.
+* On crée une surcharge de la propriété "requis" dans Form, et là on le résout comme on veut.
+
+# Récursive
+Pour l'instant c'est pas géré par gridsome j'ai l'impression, sinon cette ressource est bien [https://github.com/graphql/graphql-spec/issues/91](https://github.com/graphql/graphql-spec/issues/91)

@@ -1,0 +1,1 @@
+Il est possible de créer des pages d'options globales différentes (header, footer etc ...) mais leurs propriétés sont partagées, il faut donc créer des noms de champs uniques. On peut simplement préfixer (header_logo, footer_logo ...)

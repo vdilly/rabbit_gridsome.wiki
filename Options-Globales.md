@@ -13,3 +13,38 @@ Les options sont accessible dans une seule entrée de collection.
     });
     collection.addNode(data.acf);
 ```
+
+# Cas des menus
+
+Ne pas oublier de déclarer le type du menu dans l'api schéma
+```js
+
+    // Type Menu
+    actions.addSchemaTypes(`
+      type AcfOption implements Node @infer{
+        header_menu: [MenuEntry]
+      }
+      type MenuEntry{
+        acf_fc_layout: String
+        label_is_link: Boolean
+        label: String
+        liens: Liens
+        submenu : [SubMenuEntry]
+      }
+      type SubMenuEntry{
+        liens: Liens
+      }
+      type Liens {
+        title: String
+        url: String
+        target: String
+      }
+    `);
+
+    actions.addSchemaResolvers({
+      AcfOption: {
+        async header_menu(obj) {
+          return obj.header_menu;
+        }
+      },
+```

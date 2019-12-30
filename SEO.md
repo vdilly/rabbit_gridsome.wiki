@@ -74,4 +74,8 @@ module.exports = {
 # Sitemap
 [Voir plugin ici](https://gridsome.org/plugins/@gridsome/plugin-sitemap)
 
+# Robots.txt
+[Voir plugin ici](https://www.npmjs.com/package/gridsome-plugin-robots-txt)
+
 # Favicon
+[Documentation officielle](https://gridsome.org/docs/config/#icon)

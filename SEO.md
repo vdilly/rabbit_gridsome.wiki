@@ -88,7 +88,7 @@ Ajouter sur une page donnée :
 export default {
   metaInfo: {
     script: [
-      { innerHTML: '{ "@context": "http://schema.org" }', type: 'application/ld+json' }
+      { innerHTML: '{"@context":"https://schema.org","@type":"Organization","url":"http://www.example.com","name":"Unlimited Ball Bearings Corp.","contactPoint":{"@type":"ContactPoint","telephone":"+1-401-555-1212","contactType":"Customer service"}}', type: 'application/ld+json' }
     ]
   }
 }

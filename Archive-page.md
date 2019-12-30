@@ -10,6 +10,7 @@ On lui crée un champ ACF si beosin, pour par exemple créer un champ de thumbna
 # Gridsome
 ## [Créer la route](https://github.com/vdilly/rabbit_gridsome/wiki/Single-page-creation#cr%C3%A9er-la-route)
 ## Créer les routes d'une taxonomie
+/!\ pour l'instant ça marche pas, voir https://github.com/gridsome/gridsome/issues/899
 Par exemple les tags d'un blog, dans server/pages.js :
 ```js
 const {
@@ -156,3 +157,4 @@ On utilise un [composant buildt in gridsome](https://gridsome.org/docs/paginatio
 ```html
 <Pager :info="pageInfo" />
 ```
+On a aussi besoin du script /js/plugins/domChange qui permet d'écouter les changements de node sans rechargement de page (notamment pour le lazyImg). La pagination ne recharge pas la page, on va donc écouter les mutations de type node sur la liste des articles. Pour ça on attache simplement un attribut `[domChange]` au ul.

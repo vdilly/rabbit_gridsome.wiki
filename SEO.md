@@ -79,3 +79,17 @@ module.exports = {
 
 # Favicon
 [Documentation officielle](https://gridsome.org/docs/config/#icon)
+
+# Schema.org (balisage)
+[Utiliser l'helper](https://www.google.com/webmasters/markup-helper/?hl=fr)
+
+Ajouter sur une page donnée :
+```js
+export default {
+  metaInfo: {
+    script: [
+      { innerHTML: '{ "@context": "http://schema.org" }', type: 'application/ld+json' }
+    ]
+  }
+}
+```

@@ -93,3 +93,33 @@ export default {
   }
 }
 ```
+
+# Analytics
+A mettre dans index.html
+```html
+<!DOCTYPE html>
+<html ${htmlAttrs}>
+
+<head>
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-155176140-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'UA-155176140-1');
+  </script>
+  ${head}
+</head>
+
+<body ${bodyAttrs}>
+  ${app}
+  ${scripts}
+</body>
+
+</html>
+```

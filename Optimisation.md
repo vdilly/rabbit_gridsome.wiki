@@ -6,7 +6,8 @@ Lazy images gérées via un script `/plugins/lazyImg/lazyImg`.
 
 Gère les img et bg-img
 
-On passe en src un placeholder tout petit, qu'on étire à la taille de l'image finale (à mettre à la main dans le cas des images, pour les BG c'est définit en CSS)
+On passe en src un placeholder tout petit, qu'on étire à la taille de l'image finale (à mettre à la main dans le cas des images, pour les BG c'est définit en CSS) avec un filtre blur.
+On utilise un IntersectionObserver pour load les 2 images.
 
 EG img : 
 ```html

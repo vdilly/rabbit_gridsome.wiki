@@ -15,7 +15,7 @@ Les options sont accessible dans une seule entrée de collection.
 ```
 
 # Cas des menus
-
+## Définir les types dans schéma API (flexible content)
 Ne pas oublier de déclarer le type du menu dans l'api schéma
 ```js
 
@@ -48,3 +48,12 @@ Ne pas oublier de déclarer le type du menu dans l'api schéma
         }
       },
 ```
+
+## En BO
+En BO un menu template existe, on utilisera un clone de ce champ.
+Ne pas oublier de cocher l'option :
+
+Format d'affichage: (osef c que de l'affichage)
+et cocher Préfixer les noms des champs (pas les labels).
+
+Chaque menu utilisera ce template, il faudra donc créer une entrée dans schema pour chaque Menu :

@@ -15,14 +15,27 @@ Les options sont accessible dans une seule entrée de collection.
 ```
 
 # Cas des menus
+
+
+## En BO
+En BO un menu template existe, on utilisera un clone de ce champ.
+Ne pas oublier de cocher l'option :
+
+Format d'affichage: (osef c que de l'affichage)
+et cocher Préfixer les noms des champs (pas les labels).
+
+Chaque menu utilisera ce template, il faudra donc créer une entrée dans schema pour chaque Menu :
 ## Définir les types dans schéma API (flexible content)
 Ne pas oublier de déclarer le type du menu dans l'api schéma
 ```js
-
-    // Type Menu
+// Type Menu
     actions.addSchemaTypes(`
       type AcfOption implements Node @infer{
-        header_menu: [MenuEntry]
+        menu_header: MenuClone,
+        menu_footer: MenuClone
+      }
+      type MenuClone{
+        menu: [MenuEntry]
       }
       type MenuEntry{
         acf_fc_layout: String
@@ -40,20 +53,4 @@ Ne pas oublier de déclarer le type du menu dans l'api schéma
         target: String
       }
     `);
-
-    actions.addSchemaResolvers({
-      AcfOption: {
-        async header_menu(obj) {
-          return obj.header_menu;
-        }
-      },
 ```
-
-## En BO
-En BO un menu template existe, on utilisera un clone de ce champ.
-Ne pas oublier de cocher l'option :
-
-Format d'affichage: (osef c que de l'affichage)
-et cocher Préfixer les noms des champs (pas les labels).
-
-Chaque menu utilisera ce template, il faudra donc créer une entrée dans schema pour chaque Menu :

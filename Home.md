@@ -20,7 +20,7 @@ Résultat : un back-office Wordpress hébergé sur un server classique + un site
 
 # Sommaire
 ## Création des pages
-* [Création d'une page unique](https://github.com/vdilly/rabbit_gridsome/wiki/Single-page-creation)
+* [Création d'une page unique](https://github.com/vdilly/rabbit_gridsome/wiki/Page-unique)
 * [Création d'une page d'archive](https://github.com/vdilly/rabbit_gridsome/wiki/Collections)
 * [Création d'une collection]
 * [Page d'option générale](https://github.com/vdilly/rabbit_gridsome/wiki/Options-Globales)

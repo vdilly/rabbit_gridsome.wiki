@@ -97,29 +97,29 @@ export default {
 # Analytics
 A mettre dans index.html
 ```html
-<!DOCTYPE html>
-<html ${htmlAttrs}>
+<!-- Cookie Consent by https://www.FreePrivacyPolicy.com -->
+    <script type="text/javascript" src="//www.FreePrivacyPolicy.com/cookie-consent/releases/3.0.0/cookie-consent.js"></script>
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+            cookieconsent.run({
+                "notice_banner_type": "simple",
+                "consent_type": "express",
+                "palette": "light",
+                "change_preferences_selector": "#changePreferences",
+                "language": "fr",
+                "website_name": "Rabbit"
+            });
+        });
+    </script>
 
-<head>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-155176140-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-
-    gtag('config', 'UA-155176140-1');
-  </script>
-  ${head}
-</head>
-
-<body ${bodyAttrs}>
-  ${app}
-  ${scripts}
-</body>
-
-</html>
+    <!-- GTAG -->
+    <script type="text/plain" cookie-consent="tracking" async src="https://www.googletagmanager.com/gtag/js?id=UA-155176140-1"></script>
+    <script type="text/plain" cookie-consent="tracking">
+        window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'UA-155176140-1', { 'anonymize_ip': true });
+    </script>
+    <!-- end of GTAG-->
+    <!-- End Cookie Consent -->
 ```
+Import: le anonymize_ip pour le RGPD 
+Cette balise est entourée du script de cookie géré via [FreePrivacyPolicy](https://www.FreePrivacyPolicy.com).
+Ce service permets d'inclure une bannière de cookie facilement, et de gérer les scripts à exécuter en fonction des choix de l'user. 

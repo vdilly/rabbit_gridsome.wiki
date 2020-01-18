@@ -80,3 +80,17 @@ Un résolver a comme premier argument le résultat du résolver de son parent. C
 
 # Récursive
 Pour l'instant c'est pas géré par gridsome j'ai l'impression, sinon cette ressource est bien [https://github.com/graphql/graphql-spec/issues/91](https://github.com/graphql/graphql-spec/issues/91)
+
+# ACF options
+Acf option quand il est importé dans WP gère mal les relations d'objets. Là où le plugin de WP fait bien la liaison via le post type, acf option remonte juste un objet article WP par défaut.
+On va donc spécifier les types des relations dans acf, exemple pour une liste de logos qui sont censé être une remontée client: 
+```js
+    actions.addSchemaTypes(`
+      type AcfOption implements Node @infer{
+        trust: FooterTrust
+      }
+      type FooterTrust{
+        titre: String,
+        logos: [WordPressClient]
+      }
+    `);

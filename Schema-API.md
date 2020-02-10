@@ -1,7 +1,8 @@
 # Champs pouvant être nuls
 Par exemple sur des champs de formulaire, on prévoit des champs requis. Mais si aucun champ n'est requis sur tout le site, la propriété "requis" n'est pas connue par Graphql. Il faut donc donner un soin particulier à la création des types.
+Pour l'instant, dans tous les cas il faut recréer une nouvelle variable à la racine si on veut juste surcharger un champ, car on peut pas récup les champ acf existant et rajouter un champ. Il surcharge tout l'acf doncon devrait redéfinir tous les champs possible à la main => reloo. Donc on crée une autre variable à la racine, et un resolver qui renvoie la bonne value.
 
-Exemple :
+Dans cet exemple, c'est la solution reloo, on redéfinit tout(car c'est un truc qui devrait pas bouger entre chaque projet) :
 Dans cette requête, acf.fields.requis n'existe pas est créé une erreur. Mais en stipulant précisément nos schémas, on arrive à un form.fields.requis qui lui a conscience que "requis" peut être null.
 ```graphql
     form {

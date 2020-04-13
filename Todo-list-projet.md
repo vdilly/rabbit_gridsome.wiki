@@ -50,7 +50,7 @@ GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
 #### Formulaire de contact de base
 - [ ] Créer un compte usebasin pour le client
 - [ ] Le renseigner dans action en BO
-## RGPD
+### RGPD
 ## Mise en prod
 ### BO
 - [ ] Changer le log de connexion editor pour la boîte

@@ -5,7 +5,7 @@
 ## Local
 
 - Créer un dossier [monsite]/front et /wordpress en local
-- DL zip de ce projet dans /wordpress
+- DL https://github.com/vdilly/rabbit_wordpress dans /wordpress
 - DL de rabbit (branche wordpress) dans /front : 
 ```git@github.com:vdilly/rabbit_gridsome.git ```
 - Dans /front :

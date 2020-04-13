@@ -5,12 +5,42 @@
 - [ ] DL https://github.com/vdilly/rabbit_wordpress et push repo
 ### Hosting
 - [ ] Créer sous domaine hostinger
-- [ ] 
-- [ ] 
-- [ ] 
-- [ ] 
-- [ ] 
-- [ ] 
+- [ ] Git ftp du Wordpress + git ftp init
+```
+[git-ftp]
+	url = ftp://45.13.252.14:21
+	remote-root = /domains/vdillyprod.tech/public_html/[monprojet]
+	user = u691284750
+	password = ***************
+```
+- [ ] Créer BDD dans hostinger, log dans keepass
+- [ ] Importer la BDD rabbit
+- [ ] changer dans la table wp_options
+- [ ] Accéder au site pour config wp-config distant
+- [ ] dans le BO param/general/permaliens et enregistrer (pour activer API)
+- [ ] Changer le mdp admin, log dans keepass
+### Front
+- [ ] npm install
+- [ ] .env
+```
+GRIDSOME_SITE_URL=http://localhost:8080  (adresse du site, ici pour le local)
+GRIDSOME_WP_URL : https://vdillyprod.tech/monprojet  (adresse du vrai WP)
+GRIDSOME_WP_PROD_URL=    (laisser vide pour l'instant)
+GRIDSOME_WP_PREPROD_URL=    (laisser vide pour l'instant)
+
+Ces valeurs servent au find & replace des url provenant de la BDD WP (fonction parseWpUrl dans gridsome)
+GRIDSOME_WP_PERSO_URL=https://vdillyprod.tech/monprojet
+GRIDSOME_WP_LOCAL_URL=http://wordpress.local
+GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
+```
+- [ ] netlify.toml, même valeur sauf
+```GRIDSOME_SITE_URL = "https://vdillyprod.tech/monprojet"```
+- [ ] /static/_redirects le /admin
+- [ ] Changer sitename dans gridsome.config.js
+### Build Netlify
+- [ ] Netlify: créer site via github
+- [ ] Editer le nom du site
+- [ ] Hostinger: domain/zone dns => Cname : monprojet => monprojet.netlify.com
 - [ ] 
 ## SEO
 ## Cloudinary

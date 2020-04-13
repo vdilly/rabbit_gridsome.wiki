@@ -34,7 +34,7 @@ GRIDSOME_WP_LOCAL_URL=http://wordpress.local
 GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
 ```
 - [ ] netlify.toml, même valeur sauf
-```GRIDSOME_SITE_URL = "https://vdillyprod.tech/monprojet"```
+```GRIDSOME_SITE_URL = "https://monprojet.vdillyprod.tech"```
 - [ ] /static/_redirects le /admin
 - [ ] Changer sitename dans gridsome.config.js
 ### Build Netlify

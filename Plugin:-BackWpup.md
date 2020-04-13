@@ -5,7 +5,7 @@ Pour ça on crée une tâche :
 * Dans général, éléments de la tâche : BDD + files + liste des extensions
 * Dans générals, destination : vers dropbox
 * Plannification : lancement cron Wordpress
-* dans Fichiers: On exclue wp-admin et includes (fichiers d'installation de base)
+* dans Fichiers: On inclue wp-admin et includes
 * Extensions: on nomme le fichier Pluginlist.txt
 * Vers dropbox : on configure l'authentification et on met dossier de destination /Monprojet/, on conserve que 5 fichiers dans ce dossier
 

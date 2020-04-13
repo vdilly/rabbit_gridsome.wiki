@@ -51,6 +51,9 @@ GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
 - [ ] Le renseigner dans action en BO
 ## RGPD
 ## Mise en prod
+### BO
+- [ ] Changer le log de connexion editor pour la boîte
+- [ ] Vérifier que le BO est épuré comme il faut pour l'éditor
 ### SEO
 - [ ] gridsome.config.js retirer le disallow des robots
 - [ ] Faire une passe sur chaque page voir si on a bien le title/description

@@ -43,6 +43,8 @@ GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
 - [ ] Editer le nom du site
 - [ ] Hostinger: domain/zone dns => Cname : monprojet => monprojet.netlify.com
 ### Plugins
+#### BackWpup
+- [ ] Liaison Dropbox, configurer le répertoire
 #### Cloudinary
 #### Formulaire de contact de base
 - [ ] Créer un compte usebasin pour le client

@@ -38,11 +38,21 @@ GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
 - [ ] /static/_redirects le /admin
 - [ ] Changer sitename dans gridsome.config.js
 ### Build Netlify
+- [ ] Créer un compte netlify pour le client
 - [ ] Netlify: créer site via github
 - [ ] Editer le nom du site
 - [ ] Hostinger: domain/zone dns => Cname : monprojet => monprojet.netlify.com
-- [ ] 
-## SEO
-## Cloudinary
-## Formulaire
+### Plugins
+#### Cloudinary
+#### Formulaire de contact de base
+- [ ] Créer un compte usebasin pour le client
+- [ ] Le renseigner dans action en BO
 ## RGPD
+## Mise en prod
+### SEO
+- [ ] gridsome.config.js retirer le disallow des robots
+- [ ] Faire une passe sur chaque page voir si on a bien le title/description
+### Nom de domaine
+- [ ] Rediriger la zone DNS du provider vers Netlify
+
+

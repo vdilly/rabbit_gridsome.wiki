@@ -16,7 +16,7 @@ Résultat : un back-office Wordpress hébergé sur un server classique + un site
 [Voir la liste des fonctionnalités](https://github.com/vdilly/rabbit_gridsome/wiki/Front---Fonctionnalit%C3%A9s)
 
 # Installation
-[Voir le readme du repo Wordpress](https://github.com/vdilly/rabbit_wordpress) 
+[Voir la page installation](https://github.com/vdilly/rabbit_gridsome/wiki/Installation) 
 
 # Sommaire
 ## Création des pages

@@ -1,3 +1,4 @@
+[Todolist projet](https://github.com/vdilly/rabbit_gridsome/wiki/Todo-list-projet)
 # Boilerplate JAMstack avec Gridsome & Wordpress
 
 Boilerplate permettant d'avoir une base Gridsome + Wordpress.

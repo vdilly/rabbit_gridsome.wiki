@@ -24,7 +24,7 @@ git push -u origin master
 - L'enregistrer à la racine de /monprojet en local
 
 ## WP hosting
-- Créer un dossier /monsite dans public_html du ftp hostinger. Si on need un sous-domaine sur hostinger (mieux) le dossier sera automatiquement créé, pour ça on va dans hébergement/sousdomaine et là on le créer , le nom du sous domaine sera le nom du dossier sur le ftp dans public_html
+- Créer un dossier /monsite dans public_html du ftp hostinger. 
 - Configurer git ftp de /wordpress pour livrer dans ce ftp /monsite :
 ```
 [git-ftp]

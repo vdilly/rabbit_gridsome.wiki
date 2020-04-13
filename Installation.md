@@ -79,9 +79,9 @@ GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
 Hôte: monprojet
 Pointe vers: monprojet.netlify.com
 
-## Hook Wordpress
-Dans wp : Webhookdeploy, changer les informations de connexion à Netlify
-[Voir ici](https://github.com/lukethacoder/wp-webhook-netlify-deploy)
+## Configuration des Plugins wordpress
+[Liste des plugins WP](https://github.com/vdilly/rabbit_gridsome/wiki/Plugins-Wordpress)
+
 
 ## Indexation
 Ne pas oublier que par défaut, l'indexation du site est désacivée dans robots.txt

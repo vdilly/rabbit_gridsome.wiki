@@ -47,6 +47,8 @@ GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
 #### BackWpup
 - [ ] Liaison Dropbox, configurer le répertoire
 #### Cloudinary
+- [ ] Activer l'extension et renseigner la clé d'api
+- [ ] Check si les img sont bien uploadées
 #### Formulaire de contact de base
 - [ ] Créer un compte usebasin pour le client
 - [ ] Le renseigner dans action en BO

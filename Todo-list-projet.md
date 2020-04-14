@@ -41,6 +41,8 @@ GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
 - [ ] Créer un compte netlify pour le client
 - [ ] Netlify: créer site via github
 - [ ] Editer le nom du site
+- [ ] Custom domain: monprojet.vdillyprod.tech
+- [ ] Trigger verify dns configuration dans https (etape 3 du dashboard)
 - [ ] Hostinger: domain/zone dns => Cname : monprojet => monprojet.netlify.com
 - [ ] [Configurer le hook WP](https://github.com/lukethacoder/wp-webhook-netlify-deploy#where-do-i-get-the-field-data-from)
 ### Plugins

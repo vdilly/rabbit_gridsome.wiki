@@ -75,6 +75,8 @@ GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
 - Sur netlify crer un site via le repo github
 - Build le site
 - Editer le nom du site sur Netlify (monprojet.netlify.com par exemple)
+- Etape 2 dashboard: Custom domain: monprojet.vdillyprod.tech
+- Etape 3 dashboard Trigger verify dns configuration dans https
 - brancher le sous domaine de Hostinger à Netlify (sur hostinger /domain/zoneDNS, ajouter un CNAME)
 Hôte: monprojet
 Pointe vers: monprojet.netlify.com

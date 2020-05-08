@@ -32,6 +32,12 @@ git push -u origin master
 	remote-root = /domains/vdillyprod.tech/public_html/[monprojet]
 	user = u691284750
 	password = ***************
+[git-ftp]
+	url = ftp://45.13.252.14:21
+	remote-root = /domains/vdillyprod.tech/public_html/monsite
+	user = u691284750
+	password = Ub120210121992**
+	syncroot = .
 ```
 - Livrer le Wordpress sur le ftp :
 ```git ftp init```

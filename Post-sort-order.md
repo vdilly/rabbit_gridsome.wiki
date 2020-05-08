@@ -11,8 +11,8 @@ Ce code est déjà présent dans Rabbit, il suffit de dupliquer la fonction regi
    */
   add_action( 'rest_api_init', 'add_custom_fields' );
   function add_custom_fields() {
-  register_rest_field('projets', 'menu_order', 
-    array(
+    register_rest_field('projets', 'menu_order', 
+      array(
         'get_callback'    => 'get_custom_fields', // custom function name 
         'update_callback' => null,
         'schema'          => null,

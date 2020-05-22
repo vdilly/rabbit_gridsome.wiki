@@ -1,6 +1,6 @@
 # Spécifier la structure d'un champ ACF qui peut être nul (clone, flexible content...)
 
-On ne peut pas modifier le type ACF directement, on va modifier le type Page, et créer notre variable ACF à la racine de la page à la place. Chaque subfield doit être détaillé, dans le cas des subfield géré par WP genre image etc, plutôt que tout détailler, on leur passera uniquement les champs qu'on utilise (genre pour image, url et alt text seulement)
+On ne peut pas modifier le type ACF directement, on va modifier le type Page, et créer notre variable ACF à la racine de la page à la place. Chaque subfield doit être détaillé, attention aux subfields géré par WP genre image. Un type existe déjà, en l'occurence WordPressAttachment, sans ça on a que l'id de l'image.
 ```js
     actions.addSchemaTypes(`
       type WordPressPage implements Node @infer{
@@ -11,12 +11,8 @@ On ne peut pas modifier le type ACF directement, on va modifier le type Page, et
       type Bloc{
         titre: String
         description: String
-        image: BlocImage
+        image: image: WordPressAttachment
         bouton: BlocBouton
-      }
-      type BlocImage{
-        sourceUrl: String
-        altText: String
       }
       type BlocBouton{
         title: String

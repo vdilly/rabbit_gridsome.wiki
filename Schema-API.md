@@ -1,3 +1,46 @@
+# Spécifier la structure d'un champ ACF qui peut être nul (clone, flexible content...)
+
+On ne peut pas modifier le type ACF directement, on va modifier le type Page, et créer notre variable ACF à la racine de la page à la place.
+```js
+    actions.addSchemaTypes(`
+      type WordPressPage implements Node @infer{
+        bloc1: Bloc
+        bloc2: Bloc
+        bloc3: Bloc
+      }
+      type Bloc{
+        titre: String
+        description: String
+        image: BlocImage
+        bouton: BlocBouton
+      }
+      type BlocImage{
+        sourceUrl: String
+        altText: String
+      }
+      type BlocBouton{
+        title: String
+        url: String
+        target: String
+      }
+    `);
+```
+On aura besoin d'un resolver pour lui dire que cette variable est reliée à la variable ACF.
+```js
+    actions.addSchemaResolvers({
+      WordPressPage: {
+        async bloc1(obj) {
+          return obj.acf.bloc1;
+        },
+        async bloc2(obj) {
+          return obj.acf.bloc2;
+        },
+        async bloc3(obj) {
+          return obj.acf.bloc3;
+        },
+      },
+    });
+```
 # Champs pouvant être nuls
 Par exemple sur des champs de formulaire, on prévoit des champs requis. Mais si aucun champ n'est requis sur tout le site, la propriété "requis" n'est pas connue par Graphql. Il faut donc donner un soin particulier à la création des types.
 Pour l'instant, dans tous les cas il faut recréer une nouvelle variable à la racine si on veut juste surcharger un champ, car on peut pas récup les champ acf existant et rajouter un champ. Il surcharge tout l'acf doncon devrait redéfinir tous les champs possible à la main => reloo. Donc on crée une autre variable à la racine, et un resolver qui renvoie la bonne value.

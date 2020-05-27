@@ -55,6 +55,9 @@ GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
 - [ ] Créer un compte usebasin pour le client
 - [ ] Le renseigner dans action en BO
 ### RGPD
+- [ ] Change site name dans index.html
+### Analytics
+- [ ] Créer un compte analytics et mettre à jour le UA dans index.html
 ## Mise en prod
 ### BO
 - [ ] Changer le log de connexion editor pour la boîte

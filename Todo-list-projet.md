@@ -67,5 +67,6 @@ GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
 - [ ] Faire une passe sur chaque page voir si on a bien le title/description
 ### Nom de domaine
 - [ ] Rediriger la zone DNS du provider vers Netlify
+- [ ] Changer le site_url dans le toml
 
 

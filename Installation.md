@@ -28,7 +28,7 @@ git push -u origin master
 - Configurer git ftp de /wordpress pour livrer dans ce ftp /monsite :
 ```
 [git-ftp]
-	url = ftp://45.13.252.14:21
+	url = ftp://45.87.81.20:21
 	remote-root = /domains/vdillyprod.tech/public_html/monsite
 	user = u691284750
 	password = ********

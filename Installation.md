@@ -47,6 +47,7 @@ remplacer ``https://vdillyprod.tech/rabbit/admin`` par ``https://vdillyprod.tech
 *Pour cette étape, il faut que le GIT FTP INIT soit terminé, si ce n'est pas le cas, passer à l'étape suivante et revenir ici une fois finis :*
 - Modifier wp-config distant pour pointer sur cette BDD crée (infos rentrées dans keepass). Pour ça il suffit d'accéder au site ( www.vdillyprod.tech/monprojet), le prompt devrait se lancer tout seul
 - Une fois correctement installé, dans le WP, aller dans parametres / Général et /permaliens et cliquer sur enregistrer (pour activer l'api WP correctement)
+- Vérifier que WPbackup est désactivé
 - Il est conseillé de changer également le mdp Admin, et de le noter dans keepass
 
 ## Gridsome

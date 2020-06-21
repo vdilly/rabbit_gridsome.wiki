@@ -134,10 +134,10 @@ On va donc spécifier les types des relations dans acf, exemple pour une liste d
         logos: [WordPressClient]
       }
     `);
-
+```
 # Créer un field en allant chercher une relation
 ```js
-WordPressCategorieChantier: {
+      WordPressCategorieChantier: {
         async pImg(obj, args, context) {
           let node = context.store
             .getCollection("AcfCategoryProjet")

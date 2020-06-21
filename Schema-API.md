@@ -134,3 +134,32 @@ On va donc spécifier les types des relations dans acf, exemple pour une liste d
         logos: [WordPressClient]
       }
     `);
+
+# Créer un field en allant chercher une relation
+```js
+WordPressCategorieChantier: {
+        async pImg(obj, args, context) {
+          let node = context.store
+            .getCollection("AcfCategoryProjet")
+            .findNode({ id: obj.id });
+          if (!node.image) return null;
+
+          return {
+            mobile: node.image.sizes.mobile,
+            full: "full",
+            lazyPlaceholder: function() {
+              return Jimp.read(encodeURI(node.image.sizes.mobile))
+                .then(image => {
+                  image = image.resize(20, Jimp.AUTO);
+                  image = image.blur(1);
+                  image = image.getBase64Async(Jimp.MIME_JPEG);
+                  return image;
+                })
+                .catch(err => {
+                  console.log(err);
+                });
+            }
+          };
+        }
+      }
+```

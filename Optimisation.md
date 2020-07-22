@@ -31,3 +31,21 @@ EG BG:
     ></div>
 ```
 
+# FOAM Tree
+On utilise un plugin pour analyser les dépendances de webpack, et voir ce qui prends le plus de place.
+Dans gridsome.config.js :
+
+```js
+const BundleAnalyzerPlugin = require("webpack-bundle-analyzer")
+  .BundleAnalyzerPlugin;
+
+module.exports = {
+  // ...
+  chainWebpack: config => {
+    config
+      .plugin('BundleAnalyzerPlugin')
+      .use(BundleAnalyzerPlugin, [{ analyzerMode: 'static' }])
+  }
+}
+```
+ça va output un fichier html dans /dist qui propose une vue du Foam tree.

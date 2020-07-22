@@ -31,7 +31,8 @@ EG BG:
     ></div>
 ```
 
-# FOAM Tree
+# FOAM Tree : optimise assets
+source: https://www.codegram.com/blog/improving-a-gridsome-website-performance/
 On utilise un plugin pour analyser les dépendances de webpack, et voir ce qui prends le plus de place.
 Dans gridsome.config.js :
 

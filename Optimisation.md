@@ -8,6 +8,7 @@ Gère les img et bg-img
 
 On passe en src un placeholder tout petit, qu'on étire à la taille de l'image finale (à mettre à la main dans le cas des images, pour les BG c'est définit en CSS) avec un filtre blur.
 On utilise un IntersectionObserver pour load les 2 images.
+/!\ si le devtools est open et que le cache est désactivé, ça flicker.
 
 EG img : 
 ```html
@@ -22,13 +23,13 @@ EG img :
 ```
 
 EG BG: 
-```html
-    <div
-      class="teaser-blog__bg"
-      lazy="bg"
-      :lazy-src="size(thumbnail, 'mobile')"
-      :style="`background-image: url(${size(thumbnail, 'lazy')});`"
-    ></div>
+```pug
+    .teaserBlog__bg.bradius(
+      lazy="bg",
+      :class="lazy ? 'lazy' : null",
+      :lazy-src="img",
+      :style="`background-image: url(${lazy})`"
+    )
 ```
 
 # FOAM Tree : optimise assets

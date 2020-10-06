@@ -39,5 +39,9 @@ On crée 2 variables à la racine des WordpressPage qui utilisent ce template SB
   });
 ```
 
+A noter :
+* Crossreading est utilisé sur plusieurs pages, donc le nom est générique
+* le contenu de la page apropos est unique à cette page, les autre page n'ont pas leur contenu en SBS, donc la variable est spé AboutContenu
+
 ## GraphQL
 Coté graphql on peut maintenant utiliser les framgent, et on évite les champs nuls.

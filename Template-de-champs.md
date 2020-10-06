@@ -2,7 +2,7 @@
 ## Wordpress
 * Créer un groupe de champ ACF, nommé "Template: ..." 
 * Ne pas créer de groupe global, Gridsome en créera un automatiquement, mettre juste la liste des champs à la racine
-* Pour l'utiliser : créer un champ Clone, choisir "tous les champs du template", pas de remplacement de value.
+* Pour l'utiliser : créer un champ Clone, choisir "tous les champs du template", prefix la value
 
 ## Gridsome server
 * Créer un fichier schema-template.js en remplaçant template par le nom du template

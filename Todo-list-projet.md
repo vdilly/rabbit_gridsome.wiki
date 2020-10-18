@@ -66,6 +66,11 @@ GRIDSOME_WP_FRAMEWORK_URL=https://vdillyprod.tech/rabbit/admin
 - [ ] gridsome.config.js retirer le disallow des robots
 - [ ] Faire une passe sur chaque page voir si on a bien le title/description
 - [ ] Check le sitemap
+- [ ] Image par défaut des socials Yoast
+- [ ] Title et desc HP
+- [ ] Favicon
+### Obligé
+- [ ] Mentions légales
 ### Nom de domaine
 - [ ] Rediriger la zone DNS du provider vers Netlify
 - [ ] Changer le site_url dans le toml

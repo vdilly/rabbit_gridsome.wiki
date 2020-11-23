@@ -8,7 +8,7 @@
 - [ ] Git ftp du Wordpress + git ftp init
 ```
 [git-ftp]
-	url = ftp://45.13.252.14:21
+	url = ftp://45.87.81.20:21
 	remote-root = /domains/vdillyprod.tech/public_html/[monprojet]
 	user = u691284750
 	password = ***************

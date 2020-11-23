@@ -12,6 +12,7 @@
 	remote-root = /domains/vdillyprod.tech/public_html/[monprojet]
 	user = u691284750
 	password = ***************
+	syncroot = .
 ```
 - [ ] Créer BDD dans hostinger, log dans keepass
 - [ ] Importer la BDD rabbit

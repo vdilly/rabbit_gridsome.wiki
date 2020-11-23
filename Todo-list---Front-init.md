@@ -1,0 +1,6 @@
+- [ ] Colors
+- [ ] Icons
+- [ ] Assets Images
+- [ ] Btn
+- [ ] Fonts (import google + RTE + variable FSI + body dans page general)
+- [ ] Variables: breakpoints + Container

@@ -27,11 +27,12 @@ git push -u origin master
 - Créer un dossier /monsite dans public_html du ftp hostinger. 
 - Configurer git ftp de /wordpress pour livrer dans ce ftp /monsite :
 ```
+
 [git-ftp]
-	url = ftp://45.87.81.20:21
-	remote-root = /domains/vdillyprod.tech/public_html/monsite
+	url = ftp://37.59.180.193:21
+	remote-root = /domains/vdillyprod.tech/public_html/rabbit/admin
 	user = u691284750
-	password = ********
+	password = ****
 	syncroot = .
 ```
 - Livrer le Wordpress sur le ftp :
